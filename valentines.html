@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Be My Valentine ❤️</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+  overflow: hidden;
+}
+
+.card {
+  background: rgba(255,255,255,0.18);
+  padding: 25px;
+  border-radius: 20px;
+  width: 92%;
+  max-width: 420px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  position: relative;
+  z-index: 2;
+}
+
+button {
+  padding: 14px 26px;
+  margin: 12px;
+  border: none;
+  border-radius: 30px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.yes { background: #ff4d6d; color: white; }
+.no { background: #444; color: white; position: relative; }
+
+#response { margin-top: 20px; font-size: 20px; }
+
+/* floating hearts */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 18px;
+  animation: floatUp linear infinite;
+  opacity: 0.75;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* hidden music player */
+#musicPlayer {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border: 0;
+}
+</style>
+</head>
+<body>
+
+<!-- Background music autoplay workaround -->
+<iframe id="musicPlayer"
+src="https://www.youtube.com/embed/450p7goxZqg?autoplay=1&mute=1&loop=1&playlist=450p7goxZqg"
+allow="autoplay"></iframe>
+
+<div class="card">
+  <h1>Hey sweet Gifty ❤️</h1>
+
+  <p>
+    From the moment you came into my life, everything felt brighter.
+    Your smile, your energy, your presence… honestly,
+    you make my world softer and happier.
+  </p>
+
+  <p>No matter the distance, you stay close to my heart every day.</p>
+
+  <p><strong>Will you be my Valentine?</strong></p>
+
+  <button class="yes" onclick="sayYes()">Yes 💖</button>
+  <button class="no" id="noBtn">No 🙈</button>
+
+  <div id="response"></div>
+</div>
+
+<script>
+const noBtn = document.getElementById('noBtn');
+
+// make NO button run away on tap or click
+noBtn.addEventListener('click', moveButton);
+noBtn.addEventListener('touchstart', moveButton);
+
+function moveButton(e) {
+  e.preventDefault();
+  const x = Math.random() * 150 - 75;
+  const y = Math.random() * 150 - 75;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function sayYes() {
+  document.getElementById('response').innerHTML =
+    "❤️ You just made my whole day, Gifty. I seriously can't wait for all the memories ahead 💖";
+
+  launchHearts(30);
+
+  // try unmute after interaction (works on most phones)
+  const frame = document.getElementById('musicPlayer');
+  frame.src = "https://www.youtube.com/embed/450p7goxZqg?autoplay=1&loop=1&playlist=450p7goxZqg";
+}
+
+function launchHearts(count) {
+  for (let i = 0; i < count; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+}
+
+// gentle background hearts
+setInterval(() => launchHearts(2), 1500);
+</script>
+</body>
+</html>
